@@ -1,0 +1,123 @@
+[
+  {
+    "id": 101,
+    "titulo": "Calculadora Científica",
+    "descripcion": "Calculadora con funciones avanzadas: trigonometría, logaritmos, potencias y conversiones de unidades.",
+    "categoria": "pc",
+    "autor": "Fabian Roberto",
+    "tamaño": "3 MB",
+    "imagen": "assets/images/calculadora-cientifica.jpg",
+    "enlaces": [
+      {
+        "tipo": "github",
+        "url": "https://github.com/FloratStudio/calculadora-cientifica/releases/download/v1.0/calculadora-cientifica.zip",
+        "etiqueta": "Descargar (GitHub)"
+      },
+      {
+        "tipo": "itch",
+        "url": "https://floratstudio.itch.io/calculadora-cientifica",
+        "etiqueta": "Itch.io"
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "titulo": "Conversor de Monedas",
+    "descripcion": "Convierte entre más de 150 monedas con tasas actualizadas en tiempo real. Funciona sin conexión con caché.",
+    "categoria": "movil",
+    "autor": "Brayan Manuel",
+    "tamaño": "8 MB",
+    "imagen": "assets/images/conversor-monedas.jpg",
+    "enlaces": [
+      {
+        "tipo": "github",
+        "url": "https://github.com/FloratStudio/conversor-monedas/releases/download/v1.0/conversor-monedas.apk",
+        "etiqueta": "Descargar APK (GitHub)"
+      },
+      {
+        "tipo": "itch",
+        "url": "https://floratstudio.itch.io/conversor-monedas",
+        "etiqueta": "Itch.io"
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "titulo": "Bloc de Notas Web",
+    "descripcion": "Editor de texto simple para el navegador con guardado automático local y exportación a .txt.",
+    "categoria": "web",
+    "autor": "Ambos",
+    "tamaño": "0.5 MB",
+    "imagen": "assets/images/bloc-notas-web.jpg",
+    "enlaces": [
+      {
+        "tipo": "github",
+        "url": "https://github.com/FloratStudio/bloc-notas-web/archive/refs/heads/main.zip",
+        "etiqueta": "Descargar (GitHub)"
+      },
+      {
+        "tipo": "itch",
+        "url": "https://floratstudio.itch.io/bloc-notas-web",
+        "etiqueta": "Itch.io"
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "titulo": "Gestor de Tareas",
+    "descripcion": "Organiza tu día a día con listas de tareas, recordatorios y progreso por proyecto.",
+    "categoria": "pc",
+    "autor": "Fabian Roberto",
+    "tamaño": "6 MB",
+    "imagen": "assets/images/gestor-tareas.jpg",
+    "enlaces": [
+      {
+        "tipo": "github",
+        "url": "https://github.com/FloratStudio/gestor-tareas/releases/download/v1.0/gestor-tareas.zip",
+        "etiqueta": "Descargar (GitHub)"
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "titulo": "Calculadora de Propinas",
+    "descripcion": "Calcula propinas y divide la cuenta entre varias personas de forma rápida y sencilla.",
+    "categoria": "movil",
+    "autor": "Brayan Manuel",
+    "tamaño": "4 MB",
+    "imagen": "assets/images/calculadora-propinas.jpg",
+    "enlaces": [
+      {
+        "tipo": "github",
+        "url": "https://github.com/FloratStudio/calculadora-propinas/releases/latest/download/calculadora-propinas.apk",
+        "etiqueta": "Descargar APK (GitHub)"
+      },
+      {
+        "tipo": "itch",
+        "url": "https://floratstudio.itch.io/calculadora-propinas",
+        "etiqueta": "Itch.io"
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "titulo": "Generador de Contraseñas",
+    "descripcion": "Crea contraseñas seguras personalizadas por longitud, símbolos, mayúsculas y números.",
+    "categoria": "web",
+    "autor": "Ambos",
+    "tamaño": "0.3 MB",
+    "imagen": "assets/images/generador-contrasenas.jpg",
+    "enlaces": [
+      {
+        "tipo": "github",
+        "url": "https://github.com/FloratStudio/generador-contrasenas/archive/refs/heads/main.zip",
+        "etiqueta": "Descargar (GitHub)"
+      },
+      {
+        "tipo": "itch",
+        "url": "https://floratstudio.itch.io/generador-contrasenas",
+        "etiqueta": "Itch.io"
+      }
+    ]
+  }
+]

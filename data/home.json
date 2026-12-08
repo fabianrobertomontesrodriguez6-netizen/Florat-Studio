@@ -1,0 +1,87 @@
+{
+  "site": {
+    "name": "Florat Studio",
+    "description": "Juegos y herramientas creadas por Fabian Roberto y Brayan Manuel"
+  },
+  "navbar": {
+    "logo": "Florat<span>Studio</span>",
+    "links": [
+      { "label": "HOME", "href": "index.html" },
+      { "label": "JUEGOS", "href": "juegos.html" },
+      { "label": "PROGRAMAS", "href": "programas.html" },
+      { "label": "AUTORES", "href": "autores.html" }
+    ],
+    "donateUrl": "https://qvapay.com/TU-USUARIO-QVAPAY"
+  },
+  "hero": {
+    "eyebrow": "Florat Studio",
+    "title": "Juegos y herramientas <span>hechos por nosotros</span>",
+    "lead": "Somos <strong>Fabian Roberto</strong> y <strong>Brayan Manuel</strong>, creadores de Florat Studio. Desarrollamos proyectos descargables para PC, móvil y web. Explora nuestro catálogo y programas desde el menú superior.",
+    "actions": [
+      { "label": "Ver Juegos", "href": "juegos.html", "type": "primary" },
+      { "label": "Ver Programas", "href": "programas.html", "type": "outline" }
+    ]
+  },
+  "announcement": {
+    "enabled": true,
+    "text": "¡Feliz San Valentín! 💕 Descarga nuestros proyectos con un 20 % de descuento esta semana.",
+    "type": "info"
+  },
+  "about": {
+    "eyebrow": "Sobre nosotros",
+    "title": "Florat Studio",
+    "subhead": "Un estudio independiente dedicado a crear experiencias interactivas gratuitas para todos.",
+    "cards": [
+      {
+        "name": "Fabian Roberto",
+        "description": "Desarrollador y creador de Florat Studio. Apasionado por los videojuegos y la web."
+      },
+      {
+        "name": "Brayan Manuel",
+        "description": "Diseño, código y muchas ideas. Compañero de proyectos en cada juego y herramienta."
+      }
+    ]
+  },
+  "featured": {
+    "eyebrow": "Recomendados",
+    "title": "Lo más destacado",
+    "subhead": "Proyectos que te pueden interesar desde Florat Studio.",
+    "products": [
+      {
+        "id": 1,
+        "titulo": "Aventura Pixel",
+        "descripcion": "Juego de plataformas en 2D con arte pixelado y música chiptune.",
+        "categoria": "pc",
+        "autor": "Fabian Roberto",
+        "tamaño": "42 MB",
+        "imagen": "assets/images/aventura-pixel.jpg",
+        "enlaces": [
+          { "tipo": "github", "url": "https://github.com/FloratStudio/aventura-pixel/releases/download/v1.0/aventura-pixel.zip", "etiqueta": "Descargar (GitHub)" }
+        ]
+      },
+      {
+        "id": 101,
+        "titulo": "Calculadora Científica",
+        "descripcion": "Calculadora con funciones avanzadas: trigonometría, logaritmos y conversiones.",
+        "categoria": "pc",
+        "autor": "Fabian Roberto",
+        "tamaño": "3 MB",
+        "imagen": "assets/images/calculadora-cientifica.jpg",
+        "enlaces": [
+          { "tipo": "github", "url": "https://github.com/FloratStudio/calculadora-cientifica/releases/download/v1.0/calculadora-cientifica.zip", "etiqueta": "Descargar (GitHub)" }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "brand": "Florat<span>Studio</span>",
+    "brandText": "Proyectos descargables gratuitos.",
+    "links": [
+      { "label": "Home", "href": "index.html" },
+      { "label": "Juegos", "href": "juegos.html" },
+      { "label": "Programas", "href": "programas.html" },
+      { "label": "Autores", "href": "autores.html" }
+    ],
+    "copy": "&copy; <span id=\"year\"></span> Florat Studio. Hecho con ❤️ por Fabian Roberto y Brayan Manuel."
+  }
+}

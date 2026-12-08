@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florat Studio | Inicio</title>
+  <meta name="description" content="Juegos y herramientas creadas por Fabian Roberto y Brayan Manuel — Florat Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="bot/chatbot.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-florat.svg">
+</head>
+<body>
+
+  <!-- Navbar (rellenado desde data/home.json) -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="nav-logo">Florat<img src="assets/images/logo-florat.svg" alt="Florat Studio" class="logo-img">Studio</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link active">HOME</a></li>
+        <li><a href="juegos.html" class="nav-link">JUEGOS</a></li>
+        <li><a href="programas.html" class="nav-link">PROGRAMAS</a></li>
+        <li><a href="autores.html" class="nav-link">AUTORES</a></li>
+      </ul>
+
+      <a href="https://qvapay.com/TU-USUARIO-QVAPAY" class="btn-donate" id="nav-donate" target="_blank" rel="noopener noreferrer" aria-label="Donar a Florat Studio">Donar</a>
+    </div>
+  </nav>
+
+  <!-- Announcement banner (opcional, desde data/home.json) -->
+  <section id="announcement" class="announcement" style="display:none;">
+    <div class="container announcement-content">
+      <span id="announcement-text"></span>
+    </div>
+  </section>
+
+  <!-- HOME / Hero (rellenado desde data/home.json) -->
+  <header id="home" class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow" id="hero-eyebrow">Florat Studio</span>
+      <h1 id="hero-title">Juegos y herramientas <span>hechos por nosotros</span></h1>
+      <p class="lead" id="hero-lead">Somos <strong>Fabian Roberto</strong> y <strong>Brayan Manuel</strong>, creadores de Florat Studio. Desarrollamos proyectos descargables para PC, móvil y web. Explora nuestro catálogo y programas desde el menú superior.</p>
+      <div class="hero-actions" id="hero-actions">
+        <a href="juegos.html" class="btn btn-primary">Ver Juegos</a>
+        <a href="programas.html" class="btn btn-outline">Ver Programas</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sobre nosotros (rellenado desde data/home.json) -->
+  <section class="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" id="about-eyebrow">Sobre nosotros</span>
+        <h2 id="about-title">Florat Studio</h2>
+        <p class="subhead" id="about-subhead">Un estudio independiente dedicado a crear experiencias interactivas gratuitas para todos.</p>
+      </div>
+      <div class="about-grid" id="about-cards">
+        <div class="about-card">
+          <h3>Fabian Roberto</h3>
+          <p>Desarrollador y creador de Florat Studio. Apasionado por los videojuegos y la web.</p>
+        </div>
+        <div class="about-card">
+          <h3>Brayan Manuel</h3>
+          <p>Diseño, código y muchas ideas. Compañero de proyectos en cada juego y herramienta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recomendados (rellenado desde data/home.json) -->
+  <section class="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" id="featured-eyebrow">Recomendados</span>
+        <h2 id="featured-title">Lo más destacado</h2>
+        <p class="subhead" id="featured-subhead">Proyectos que te pueden interesar desde Florat Studio.</p>
+      </div>
+      <div class="proyectos-grid" id="featured-grid">
+        <!-- Tarjetas se inyectan desde data/home.json si carga; si no, esta sección queda vacía -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (rellenado desde data/home.json) -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo" id="footer-logo">Florat<span>Studio</span></a>
+        <p class="footer-text" id="footer-brand-text">Proyectos descargables gratuitos.</p>
+      </div>
+      <div class="footer-links">
+        <h4 class="footer-title" id="footer-links-title">Enlaces</h4>
+        <ul id="footer-links-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="juegos.html">Juegos</a></li>
+          <li><a href="programas.html">Programas</a></li>
+          <li><a href="autores.html">Autores</a></li>
+        </ul>
+      </div>
+      <div class="footer-copy">
+        <p id="footer-copy">&copy; <span id="year"></span> Florat Studio.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/home.js"></script>
+  <script src="bot/knowledge.js"></script>
+  <script src="bot/chatbot.js"></script>
+  <script>
+    window.BOT_OPTIONS = {
+      accent: "#800080",
+      onAccent: "#ffffff",
+      accentDark: "#800080",
+      onAccentDark: "#ffffff",
+      neon: "#b366b3",
+      position: "right",
+      openOnLoad: false,
+      teaser: "¿Tienes una idea para Florat Studio? ¡Escríbenos! 🎮",
+      teaserDelay: 8000,
+      storageKey: "florat-bot-history",
+      llm: { enabled: false },
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "section": {
+    "eyebrow": "Estudio",
+    "title": "Detrás de Florat Studio",
+    "subhead": "Conócenos un poco más."
+  },
+  "autores": [
+    {
+      "nombre": "Fabian Roberto",
+      "rol": "Creador de Florat Studio · Desarrollo y videojuegos",
+      "avatar": "F",
+      "social": [
+        { "label": "GitHub", "url": "#" }
+      ]
+    },
+    {
+      "nombre": "Brayan Manuel",
+      "rol": "Cocreador de Florat Studio · Diseño, código e ideas",
+      "avatar": "B",
+      "social": [
+        { "label": "GitHub", "url": "#" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+/* BOT-IA — estilos del widget (prefijo .botia para no chocar con tu sitio) */
+.botia {
+  /* Colores: se configuran con BOT_OPTIONS (accent, accentDark, neon) */
+  --botia-accent: var(--botia-accent-light, #0a0a0a);
+  --botia-on-accent: var(--botia-on-accent-light, #ffffff);
+  --botia-neon: #00f0ff;
+  --botia-bg: #ffffff;
+  --botia-surface: #f4f4f4;
+  --botia-text: #0a0a0a;
+  --botia-muted: #525252;
+  --botia-border: #e5e5e5;
+  --botia-link: #0a0a0a;
+  --botia-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--botia-text);
+}
+.botia--left { right: auto; left: 20px; }
+.botia--dark {
+  --botia-accent: var(--botia-accent-dark, #fafafa);
+  --botia-on-accent: var(--botia-on-accent-dark, #0a0a0a);
+  --botia-bg: #0f0f0f;
+  --botia-surface: #1a1a1a;
+  --botia-text: #fafafa;
+  --botia-muted: #a3a3a3;
+  --botia-border: #262626;
+  --botia-link: var(--botia-neon);
+  --botia-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.botia *, .botia *::before, .botia *::after { box-sizing: border-box; }
+.botia button { font: inherit; cursor: pointer; }
+.botia [hidden] { display: none !important; }
+
+/* Botón flotante */
+.botia-launcher {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--botia-accent);
+  color: var(--botia-on-accent);
+  font-size: 28px;
+  box-shadow: var(--botia-shadow);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+  margin-left: auto;
+}
+.botia--left .botia-launcher { margin-left: 0; }
+.botia-launcher:hover { transform: scale(1.07); box-shadow: var(--botia-shadow), 0 0 18px color-mix(in srgb, var(--botia-neon) 55%, transparent); }
+.botia-launcher:focus-visible { outline: 3px solid var(--botia-neon); outline-offset: 3px; }
+.botia-launcher-close { display: none; font-size: 22px; }
+.botia--open .botia-launcher-icon, .botia--open .botia-dot { display: none; }
+.botia--open .botia-launcher-close { display: block; }
+.botia-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--botia-neon);
+  border: 2px solid var(--botia-bg);
+}
+.botia-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--botia-neon);
+  animation: botia-ping 1.8s ease-out infinite;
+}
+@keyframes botia-ping { to { transform: scale(2.2); opacity: 0; } }
+
+/* Mensaje flotante de invitación */
+.botia-teaser {
+  position: absolute;
+  bottom: 72px;
+  right: 0;
+  width: max-content;
+  max-width: 240px;
+  padding: 10px 14px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--botia-bg);
+  color: var(--botia-text);
+  box-shadow: var(--botia-shadow);
+  cursor: pointer;
+  animation: botia-in 0.3s ease;
+}
+.botia--left .botia-teaser { right: auto; left: 0; border-radius: 14px 14px 14px 4px; }
+
+/* Panel */
+.botia-panel {
+  position: absolute;
+  bottom: 74px;
+  right: 0;
+  width: 370px;
+  height: min(600px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  background: var(--botia-bg);
+  border: 1px solid var(--botia-border);
+  border-radius: 18px;
+  box-shadow: var(--botia-shadow);
+  overflow: hidden;
+  animation: botia-in 0.25s ease;
+}
+.botia--left .botia-panel { right: auto; left: 0; }
+@keyframes botia-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+
+.botia-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: var(--botia-accent);
+  border-bottom: 2px solid var(--botia-neon);
+  color: var(--botia-on-accent);
+}
+.botia-avatar {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--botia-on-accent) 14%, transparent);
+  box-shadow: 0 0 0 2px var(--botia-neon);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.botia-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.botia-title strong { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.botia-status { font-size: 12px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.botia-status::before { content: "● "; color: var(--botia-neon); }
+.botia-close, .botia-reset {
+  border: 0;
+  background: transparent;
+  color: var(--botia-on-accent);
+  font-size: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex: none;
+}
+.botia-close:hover, .botia-reset:hover { background: color-mix(in srgb, var(--botia-on-accent) 15%, transparent); }
+.botia-llm {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--botia-accent);
+  font-size: 11px !important;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.botia--dark .botia-llm { color: var(--botia-neon); }
+.botia-llm:disabled { cursor: default; text-decoration: none; }
+.botia-llm--on { color: var(--botia-text) !important; text-decoration: none; }
+
+.botia-progress { position: relative; height: 22px; background: var(--botia-surface); font-size: 11px; color: var(--botia-muted); }
+.botia-progress-bar { position: absolute; inset: 0 auto 0 0; width: 0; background: color-mix(in srgb, var(--botia-accent) 25%, transparent); transition: width 0.3s; }
+.botia-progress span { position: relative; display: block; text-align: center; line-height: 22px; }
+
+/* Mensajes */
+.botia-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.botia-messages { scrollbar-width: thin; scrollbar-color: var(--botia-border) transparent; }
+.botia-msg {
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  word-wrap: break-word;
+  animation: botia-in 0.2s ease;
+}
+.botia-msg--bot { align-self: flex-start; background: var(--botia-surface); border-bottom-left-radius: 4px; }
+.botia-msg--user { align-self: flex-end; background: var(--botia-accent); color: var(--botia-on-accent); border-bottom-right-radius: 4px; }
+.botia-msg--ai { border-left: 3px solid var(--botia-neon); }
+.botia-msg--bot a { color: var(--botia-link); font-weight: 600; }
+.botia-msg em { color: var(--botia-muted); font-size: 13px; }
+
+.botia-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.botia-action {
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--botia-accent);
+  color: var(--botia-on-accent) !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+.botia-action:hover { filter: brightness(1.1); }
+
+.botia-typing { display: flex; gap: 4px; padding: 14px; }
+.botia-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--botia-muted); animation: botia-bounce 1.2s infinite; }
+.botia-typing span:nth-child(2) { animation-delay: 0.15s; }
+.botia-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes botia-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+/* Respuestas rápidas */
+.botia-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+.botia-quick:empty { display: none; }
+.botia-quick button {
+  border: 1px solid var(--botia-accent);
+  background: transparent;
+  color: var(--botia-accent);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  transition: background 0.15s, color 0.15s;
+}
+.botia-quick button:hover { background: var(--botia-accent); color: var(--botia-on-accent); }
+
+/* Entrada */
+.botia-form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--botia-border); }
+.botia-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--botia-border);
+  background: var(--botia-surface);
+  color: var(--botia-text);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  outline: none;
+}
+.botia-input:focus { border-color: var(--botia-neon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--botia-neon) 20%, transparent); }
+.botia-send {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--botia-accent);
+  color: var(--botia-on-accent);
+  font-size: 16px;
+}
+.botia-footer { text-align: center; font-size: 11px; color: var(--botia-muted); padding: 0 10px 8px; }
+
+/* Móvil: pantalla completa */
+@media (max-width: 480px) {
+  .botia { right: 14px; bottom: 14px; }
+  .botia--left { left: 14px; }
+  .botia-panel { position: fixed; inset: 0; width: auto; height: auto; border-radius: 0; border: 0; }
+  .botia--open .botia-launcher { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .botia * { animation: none !important; transition: none !important; }
+}

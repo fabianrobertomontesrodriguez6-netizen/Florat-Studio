@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+  <rect width="400" height="200" fill="#1a1a26"/>
+  <circle cx="200" cy="90" r="40" fill="#00d9ff" opacity="0.25"/>
+  <text x="200" y="135" font-family="Rajdhani, sans-serif" font-size="28" fill="#a0a0b8" text-anchor="middle">Sin imagen</text>
+</svg>
