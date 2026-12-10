@@ -228,7 +228,7 @@ Cada juego y programa muestra, en su tarjeta y en su página de detalle, **cuán
 - **Votos:** se guardan en [Supabase](https://supabase.com) (gratis). Cada navegador tiene 1 voto por proyecto; si se pulsa otra vez el mismo botón, el voto se quita.
 
 Para activar los votos (solo una vez):
-1. En Supabase → **SQL Editor**, pega y ejecuta `supabase/votos.sql`.
+1. (Ya hecho: proyecto `florat-studio`, ref `nvitjespdysksrvtpwtm`.) En Supabase → **SQL Editor**, pega y ejecuta `supabase/votos.sql`.
 2. En Supabase → **Project Settings → API**, copia la *Project URL* y la clave pública (*anon* o *publishable*) en `FLORAT_SUPABASE_URL` y `FLORAT_SUPABASE_KEY`, al principio de `js/metricas.js`.
 
 Si esas dos constantes están vacías, los botones de voto no aparecen (las descargas sí). Los votos se identifican por `juego-<id>` o `programa-<id>`, así que **no cambies el `id`** de un proyecto o perderá sus votos.

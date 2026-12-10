@@ -6,8 +6,8 @@
 // Para activar los votos, rellena estas dos constantes con los datos de
 // Supabase → Project Settings → API. La clave "anon"/"publishable" es pública
 // por diseño (solo puede llamar a las funciones votar y conteo_votos).
-const FLORAT_SUPABASE_URL = "";
-const FLORAT_SUPABASE_KEY = "";
+const FLORAT_SUPABASE_URL = "https://nvitjespdysksrvtpwtm.supabase.co";
+const FLORAT_SUPABASE_KEY = "sb_publishable_v2jesZHkh5-l1pf-j3GxMw_JYxZWVXf";
 
 const FLORAT_DESCARGAS_CACHE_KEY = "florat-descargas-cache-v1";
 const FLORAT_DESCARGAS_CACHE_TTL = 5 * 60 * 1000;
