@@ -77,7 +77,6 @@ function renderNavbarFallback() {
     });
   }
 }
-}
 
 // ---- Navbar ----
 function renderNavbar() {
@@ -178,32 +177,41 @@ function renderFeatured() {
       const placeholderHtml = p.imagen ? "" : `<div class="proyecto-imagen-placeholder">Sin imagen</div>`;
 
       const enlacesValidos = Array.isArray(p.enlaces)
-        ? p.enlaces.filter(enl => enl.url && enl.url.trim() !== "")
+        ? p.enlaces.filter(enl =>
+            (enl.url && enl.url.trim() !== "") || (enl.repo && enl.repo.trim() !== "")
+          )
         : [];
 
       const enlacesHtml = enlacesValidos.length > 0
-        ? enlacesValidos.map(enl => `
-            <a href="${enl.url}" class="btn-descarga ${enl.tipo === 'itch' ? 'itch' : 'github'}" target="_blank" rel="noopener noreferrer">
-              ${enl.etiqueta || 'Descargar'}
-            </a>
-          `).join("")
+        ? enlacesValidos.map(enl => window.crearEnlaceDescarga(enl)).join("")
         : `<a href="#" class="btn-descarga" disabled>Sin enlace</a>`;
 
+      const tipoDetalle = p.tipo === "programa" ? "programa" : "juego";
+      const detalleHref = `${tipoDetalle}.html?id=${encodeURIComponent(p.id)}`;
+
       card.innerHTML = `
-        <div class="proyecto-imagen">${imagenHtml}${placeholderHtml}</div>
-        <div class="proyecto-info">
-          <span class="proyecto-categoria">${p.categoria.toUpperCase()}</span>
-          <h3 class="proyecto-titulo">${p.titulo}</h3>
-          <p class="proyecto-descripcion">${p.descripcion}</p>
-          <div class="proyecto-meta">
-            <span><strong>Autor:</strong> ${p.autor}</span>
-            <span><strong>Tamaño:</strong> ${p.tamaño}</span>
+        <a class="proyecto-enlace" href="${detalleHref}" aria-label="Ver README y descargas de ${p.titulo}">
+          <div class="proyecto-imagen">${imagenHtml}${placeholderHtml}</div>
+          <div class="proyecto-info">
+            <span class="proyecto-categoria">${p.categoria.toUpperCase()}</span>
+            <h3 class="proyecto-titulo">${p.titulo}</h3>
+            <p class="proyecto-descripcion">${p.descripcion}</p>
+            <div class="proyecto-meta">
+              <span><strong>Autor:</strong> ${p.autor}</span>
+              <span><strong>Tamaño:</strong> ${p.tamaño}</span>
+            </div>
+            <span class="proyecto-ver">Ver README y capturas →</span>
           </div>
-        </div>
+        </a>
         <div class="proyecto-footer">${enlacesHtml}</div>
       `;
       featuredGrid.appendChild(card);
     });
+
+    // Actualizar los botones al último release disponible en GitHub
+    if (typeof window.actualizarEnlacesRelease === "function") {
+      window.actualizarEnlacesRelease(featuredGrid);
+    }
 
     // Activar animaciones de entrada
     if (typeof window.initScrollReveal === "function") {

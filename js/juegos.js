@@ -92,33 +92,36 @@ function renderProyectos(filtro) {
       ? ""
       : `<div class="proyecto-imagen-placeholder">Sin imagen</div>`;
 
-    // Botones de descarga (solo se muestran enlaces con URL definida)
+    // Botones de descarga (URL directa o repo de GitHub Releases)
     const enlacesValidos = Array.isArray(proyecto.enlaces)
-      ? proyecto.enlaces.filter(enl => enl.url && enl.url.trim() !== "")
+      ? proyecto.enlaces.filter(enl =>
+          (enl.url && enl.url.trim() !== "") || (enl.repo && enl.repo.trim() !== "")
+        )
       : [];
 
     const enlacesHtml = enlacesValidos.length > 0
-      ? enlacesValidos.map(enl => `
-          <a href="${enl.url}" class="btn-descarga ${enl.tipo === 'itch' ? 'itch' : 'github'}" target="_blank" rel="noopener noreferrer">
-            ${enl.etiqueta || 'Descargar'}
-          </a>
-        `).join("")
+      ? enlacesValidos.map(enl => window.crearEnlaceDescarga(enl)).join("")
       : `<a href="#" class="btn-descarga" disabled>Sin enlace</a>`;
 
+    const detalleHref = `juego.html?id=${encodeURIComponent(proyecto.id)}`;
+
     card.innerHTML = `
-      <div class="proyecto-imagen">
-        ${imagenHtml}
-        ${placeholderHtml}
-      </div>
-      <div class="proyecto-info">
-        <span class="proyecto-categoria">${proyecto.categoria.toUpperCase()}</span>
-        <h3 class="proyecto-titulo">${proyecto.titulo}</h3>
-        <p class="proyecto-descripcion">${proyecto.descripcion}</p>
-        <div class="proyecto-meta">
-          <span><strong>Autor:</strong> ${proyecto.autor}</span>
-          <span><strong>Tamaño:</strong> ${proyecto.tamaño}</span>
+      <a class="proyecto-enlace" href="${detalleHref}" aria-label="Ver README y descargas de ${proyecto.titulo}">
+        <div class="proyecto-imagen">
+          ${imagenHtml}
+          ${placeholderHtml}
         </div>
-      </div>
+        <div class="proyecto-info">
+          <span class="proyecto-categoria">${proyecto.categoria.toUpperCase()}</span>
+          <h3 class="proyecto-titulo">${proyecto.titulo}</h3>
+          <p class="proyecto-descripcion">${proyecto.descripcion}</p>
+          <div class="proyecto-meta">
+            <span><strong>Autor:</strong> ${proyecto.autor}</span>
+            <span><strong>Tamaño:</strong> ${proyecto.tamaño}</span>
+          </div>
+          <span class="proyecto-ver">Ver README y capturas →</span>
+        </div>
+      </a>
       <div class="proyecto-footer">
         ${enlacesHtml}
       </div>
@@ -126,6 +129,11 @@ function renderProyectos(filtro) {
 
     proyectosGrid.appendChild(card);
   });
+
+  // Actualizar los botones al último release disponible en GitHub
+  if (typeof window.actualizarEnlacesRelease === "function") {
+    window.actualizarEnlacesRelease(proyectosGrid);
+  }
 
   // Activar animaciones de entrada
   if (typeof window.initScrollReveal === "function") {

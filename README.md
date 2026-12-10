@@ -15,15 +15,20 @@ Los archivos descargables **no se suben aquí**. Cada proyecto tiene sus enlaces
 Florat Studio/
 ├── index.html              # HOME (plantilla, se llena desde data/home.json)
 ├── juegos.html             # Juegos con filtro dinámico (sin recargar)
+├── juego.html              # Detalle de un juego (README + descargas)
 ├── programas.html          # Programas con filtro dinámico (sin recargar)
+├── programa.html           # Detalle de un programa (README + descargas)
 ├── autores.html            # Autores (plantilla, se llena desde data/autores.json)
 ├── css/
 │   └── style.css           # Estilos (estilo Intercom)
 ├── js/
-│   ├── script.js           # Tema claro/oscuro
+│   ├── script.js           # Tema claro/oscuro y enlaces a la última release
 │   ├── home.js             # Lee data/home.json y rellena HOME (navbar, hero, about, featured, footer)
 │   ├── juegos.js           # Lee data/juegos.json y renderiza juegos con filtro
-│   └── programas.js        # Lee data/programas.json y renderiza programas con filtro
+│   ├── programas.js        # Lee data/programas.json y renderiza programas con filtro
+│   ├── detalle.js          # Carga el README y las descargas de juego.html / programa.html
+│   └── vendor/
+│       └── marked.umd.js   # Renderizador de Markdown para el README (MIT)
 ├── data/
 │   ├── home.json           # ← Contenido de HOME (textos, banner, recomendados, footer)
 │   ├── autores.json        # ← Datos de los autores
@@ -43,10 +48,14 @@ Florat Studio/
 |--------|-------------|----------------------|
 | `index.html` (HOME) | Hero, anuncio, sobre nosotros, productos recomendados | Sí (`data/home.json`) |
 | `juegos.html` | Juegos con filtro por PC, Movil, Web, Todos | Sí (`data/juegos.json`) |
+| `juego.html?id=…` | Detalle de un juego: README, capturas y botones de descarga al final | Sí (mismo JSON) |
 | `programas.html` | Programas y utilidades con filtro | Sí (`data/programas.json`) |
+| `programa.html?id=…` | Detalle de un programa: README y botones de descarga al final | Sí (mismo JSON) |
 | `autores.html` | Tarjetas de Fabian y Brayan Manuel | Sí (`data/autores.json`) |
 
 El filtrado en **Juegos** y **Programas** se hace **sin recargar la página**.
+
+Al tocar una tarjeta de juego o programa se abre su página de detalle. Ahí se carga automáticamente el `README.md` del repositorio (con sus imágenes y enlaces) y, al final, aparecen los botones de descarga. Si quieres usar otro README, agrega `"readme": "https://..."` al objeto del JSON.
 
 ---
 
@@ -127,7 +136,7 @@ Edita `footer.brand`, `footer.brandText`, `footer.links` y `footer.copy`.
 ## 📦 Cómo agregar un producto nuevo
 
 ### Para agregar un JUEGO
-Abre `data/juegos.json` y añade un objeto al array:
+Abre `data/juegos.json` y añade un objeto al array. Si el juego se publica en **GitHub Releases**, usa `repo` para que el botón apunte siempre a la **última versión**, sin tocar el JSON cuando subas una actualización:
 
 ```json
 {
@@ -139,13 +148,44 @@ Abre `data/juegos.json` y añade un objeto al array:
   "tamaño": "50 MB",
   "imagen": "assets/images/nombre-juego.jpg",
   "enlaces": [
-    { "tipo": "github", "url": "https://github.com/FloratStudio/proyecto/releases/download/v1.0/archivo.zip", "etiqueta": "Descargar (GitHub)" }
+    {
+      "tipo": "github",
+      "repo": "USUARIO-DE-TU-AMIGO/NOMBRE-DEL-REPO",
+      "asset": "nombre-del-archivo.zip",
+      "etiqueta": "Descargar última versión"
+    }
   ]
 }
 ```
 
+**Cómo funciona el enlace automático:**
+
+- `repo` es el repositorio de GitHub donde están los releases, por ejemplo `bryangarcia1204/sqlquest`. El repositorio debe ser **público**.
+- `asset` es el nombre exacto del archivo subido al release (ej. `SQLQuest-windows-x64.zip`). El botón descarga ese archivo directamente, sin pasar por la página del release.
+- Si **no** pones `asset`, el botón abre la página del último release para que el visitante elija el archivo.
+- En ambos casos, el enlace se actualiza solo con cada release nuevo: no hace falta editar `data/juegos.json` ni volver a subir nada a la web.
+- El release debe estar publicado (no borrador) y marcado como **Latest**. GitHub ignora los releases marcados como *pre-release* al buscar el último.
+- Estos mismos botones aparecen al final de la página de detalle (`juego.html?id=…`), debajo del README.
+- El detalle busca el `README.md` en la raíz del repositorio. Si el archivo tiene otro nombre o ruta, agrega `"readme": "https://raw.githubusercontent.com/…/README.md"` al objeto del juego o programa. Las imágenes y enlaces relativos del README se resuelven solos.
+- Ejemplo con descarga directa de un archivo concreto:
+
+```json
+{
+  "tipo": "github",
+  "repo": "USUARIO-DE-TU-AMIGO/NOMBRE-DEL-REPO",
+  "asset": "nombre-del-archivo.zip",
+  "etiqueta": "Windows"
+}
+```
+
+También puedes seguir usando un enlace directo con `"url"` (por ejemplo, Itch.io o un archivo externo):
+
+```json
+{ "tipo": "itch", "url": "https://floratstudio.itch.io/mi-juego", "etiqueta": "Itch.io" }
+```
+
 ### Para agregar un PROGRAMA (calculadora, utilidad, etc.)
-Abre `data/programas.json` y añade un objeto al array (misma estructura).
+Abre `data/programas.json` y añade un objeto al array (misma estructura). Ahora mismo el archivo está vacío (`[]`) y la página muestra el cartel **“Ninguno desarrollado todavía”**. Al agregar el primer programa, ese cartel desaparece solo.
 
 ### Guardar y subir
 ```bash

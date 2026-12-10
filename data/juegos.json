@@ -1,159 +1,26 @@
 [
   {
     "id": 1,
-    "titulo": "Aventura Pixel",
-    "descripcion": "Juego de plataformas en 2D con arte pixelado y música chiptune. Salta, corre y recolecta gemas.",
+    "titulo": "SQLQuest",
+    "descripcion": "Aprende bases de datos trabajando en un banco. 267 misiones con SQL real en SQLite, PostgreSQL, MySQL y Redis, además del lenguaje Nexo. Windows y Linux, sin instalar nada.",
     "categoria": "pc",
-    "autor": "Fabian Roberto",
-    "tamaño": "42 MB",
-    "imagen": "assets/images/aventura-pixel.jpg",
+    "autor": "Brayan Garcias",
+    "tamaño": "125 MB (Windows) · 135 MB (Linux)",
+    "imagen": "assets/images/sqlquest.jpg",
     "enlaces": [
       {
         "tipo": "github",
-        "url": "https://github.com/FloratStudio/aventura-pixel/releases/download/v1.0/aventura-pixel.zip",
-        "etiqueta": "Descargar (GitHub)"
+        "repo": "bryangarcia1204/sqlquest",
+        "asset": "SQLQuest-windows-x64.zip",
+        "etiqueta": "Windows",
+        "nota": "ZIP · 125 MB"
       },
       {
-        "tipo": "itch",
-        "url": "https://floratstudio.itch.io/aventura-pixel",
-        "etiqueta": "Itch.io"
-      }
-    ]
-  },
-  {
-    "id": 2,
-    "titulo": "Carrera Neon",
-    "descripcion": "Juego de carreras arcade con estética retro-futurista. Compite por el mejor tiempo.",
-    "categoria": "pc",
-    "autor": "Brayan Manuel",
-    "tamaño": "88 MB",
-    "imagen": "assets/images/carrera-neon.jpg",
-    "enlaces": [
-      {
         "tipo": "github",
-        "url": "https://github.com/FloratStudio/carrera-neon/releases/download/v1.0/carrera-neon.zip",
-        "etiqueta": "Descargar (GitHub)"
-      }
-    ]
-  },
-  {
-    "id": 3,
-    "titulo": "Puzzle Web",
-    "descripcion": "Rompecabezas para jugar directo en el navegador. Niveles progresivos y tabla de récords.",
-    "categoria": "web",
-    "autor": "Ambos",
-    "tamaño": "2 MB",
-    "imagen": "assets/images/puzzle-web.jpg",
-    "enlaces": [
-      {
-        "tipo": "github",
-        "url": "https://github.com/FloratStudio/puzzle-web/archive/refs/heads/main.zip",
-        "etiqueta": "Descargar (GitHub)"
-      },
-      {
-        "tipo": "itch",
-        "url": "https://floratstudio.itch.io/puzzle-web",
-        "etiqueta": "Itch.io"
-      }
-    ]
-  },
-  {
-    "id": 4,
-    "titulo": "Defensa Torre",
-    "descripcion": "Tower defense estratégico. Coloca torres, mejora tus defensas y resiste las oleadas de enemigos.",
-    "categoria": "movil",
-    "autor": "Fabian Roberto",
-    "tamaño": "35 MB",
-    "imagen": "assets/images/defensa-torre.jpg",
-    "enlaces": [
-      {
-        "tipo": "github",
-        "url": "https://github.com/FloratStudio/defensa-torre/releases/download/v1.0/defensa-torre.apk",
-        "etiqueta": "Descargar APK (GitHub)"
-      },
-      {
-        "tipo": "itch",
-        "url": "https://floratstudio.itch.io/defensa-torre",
-        "etiqueta": "Itch.io"
-      }
-    ]
-  },
-  {
-    "id": 5,
-    "titulo": "Runner Cósmico",
-    "descripcion": "Corre infinito por el espacio evitando asteroides. ¡Llega lo más lejos posible!",
-    "categoria": "movil",
-    "autor": "Brayan Manuel",
-    "tamaño": "28 MB",
-    "imagen": "assets/images/runner-cosmico.jpg",
-    "enlaces": [
-      {
-        "tipo": "github",
-        "url": "https://github.com/FloratStudio/runner-cosmico/releases/latest/download/runner-cosmico.apk",
-        "etiqueta": "Descargar APK (GitHub)"
-      },
-      {
-        "tipo": "itch",
-        "url": "https://floratstudio.itch.io/runner-cosmico",
-        "etiqueta": "Itch.io"
-      }
-    ]
-  },
-  {
-    "id": 6,
-    "titulo": "Simulador Granja",
-    "descripcion": "Cultiva, cosecha y vende tus productos. Simulador relajante con muchas decoraciones.",
-    "categoria": "pc",
-    "autor": "Ambos",
-    "tamaño": "110 MB",
-    "imagen": "assets/images/simulador-granja.jpg",
-    "enlaces": [
-      {
-        "tipo": "github",
-        "url": "https://github.com/FloratStudio/simulador-granja/releases/latest/download/simulador-granja.zip",
-        "etiqueta": "Descargar (GitHub)"
-      }
-    ]
-  },
-  {
-    "id": 7,
-    "titulo": "Memo Colores",
-    "descripcion": "Juego de memoria para entrenar la mente con colores y sonidos. Ideal para niños.",
-    "categoria": "web",
-    "autor": "Fabian Roberto",
-    "tamaño": "1.5 MB",
-    "imagen": "assets/images/memo-colores.jpg",
-    "enlaces": [
-      {
-        "tipo": "github",
-        "url": "https://github.com/FloratStudio/memo-colores/archive/refs/heads/main.zip",
-        "etiqueta": "Descargar (GitHub)"
-      },
-      {
-        "tipo": "itch",
-        "url": "https://floratstudio.itch.io/memo-colores",
-        "etiqueta": "Itch.io"
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "titulo": "Ninja Sombras",
-    "descripcion": "Acción sigilosa en 2D. Muévete en las sombras y elimina objetivos sin ser detectado.",
-    "categoria": "pc",
-    "autor": "Brayan Manuel",
-    "tamaño": "65 MB",
-    "imagen": "assets/images/ninja-sombras.jpg",
-    "enlaces": [
-      {
-        "tipo": "github",
-        "url": "https://github.com/FloratStudio/ninja-sombras/releases/download/v1.0/ninja-sombras.zip",
-        "etiqueta": "Descargar (GitHub)"
-      },
-      {
-        "tipo": "itch",
-        "url": "https://floratstudio.itch.io/ninja-sombras",
-        "etiqueta": "Itch.io"
+        "repo": "bryangarcia1204/sqlquest",
+        "asset": "SQLQuest-linux-x64.tar.gz",
+        "etiqueta": "Linux",
+        "nota": "TAR.GZ · 135 MB"
       }
     ]
   }

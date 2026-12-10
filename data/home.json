@@ -49,26 +49,16 @@
     "products": [
       {
         "id": 1,
-        "titulo": "Aventura Pixel",
-        "descripcion": "Juego de plataformas en 2D con arte pixelado y música chiptune.",
+        "tipo": "juego",
+        "titulo": "SQLQuest",
+        "descripcion": "Aprende bases de datos trabajando en un banco. 267 misiones con SQL real y el lenguaje Nexo.",
         "categoria": "pc",
-        "autor": "Fabian Roberto",
-        "tamaño": "42 MB",
-        "imagen": "assets/images/aventura-pixel.jpg",
+        "autor": "Brayan Garcias",
+        "tamaño": "125 MB (Windows) · 135 MB (Linux)",
+        "imagen": "assets/images/sqlquest.jpg",
         "enlaces": [
-          { "tipo": "github", "url": "https://github.com/FloratStudio/aventura-pixel/releases/download/v1.0/aventura-pixel.zip", "etiqueta": "Descargar (GitHub)" }
-        ]
-      },
-      {
-        "id": 101,
-        "titulo": "Calculadora Científica",
-        "descripcion": "Calculadora con funciones avanzadas: trigonometría, logaritmos y conversiones.",
-        "categoria": "pc",
-        "autor": "Fabian Roberto",
-        "tamaño": "3 MB",
-        "imagen": "assets/images/calculadora-cientifica.jpg",
-        "enlaces": [
-          { "tipo": "github", "url": "https://github.com/FloratStudio/calculadora-cientifica/releases/download/v1.0/calculadora-cientifica.zip", "etiqueta": "Descargar (GitHub)" }
+          { "tipo": "github", "repo": "bryangarcia1204/sqlquest", "asset": "SQLQuest-windows-x64.zip", "etiqueta": "Windows", "nota": "ZIP · 125 MB" },
+          { "tipo": "github", "repo": "bryangarcia1204/sqlquest", "asset": "SQLQuest-linux-x64.tar.gz", "etiqueta": "Linux", "nota": "TAR.GZ · 135 MB" }
         ]
       }
     ]

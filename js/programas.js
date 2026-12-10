@@ -13,6 +13,11 @@ async function cargarProyectos() {
     if (!respuesta.ok) throw new Error("No se pudo cargar la base de datos");
     proyectos = await respuesta.json();
 
+    if (!Array.isArray(proyectos) || proyectos.length === 0) {
+      mostrarSinProgramas();
+      return;
+    }
+
     crearBotonesFiltro();
     renderProyectos(filtroActual);
   } catch (error) {
@@ -26,6 +31,20 @@ async function cargarProyectos() {
       `;
     }
   }
+}
+
+// Estado vacío: todavía no hay programas desarrollados
+function mostrarSinProgramas() {
+  if (filtrosContainer) filtrosContainer.style.display = "none";
+  if (!proyectosGrid) return;
+
+  proyectosGrid.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-state-icon" aria-hidden="true">🛠️</div>
+      <h2>Ninguno desarrollado todavía</h2>
+      <p>Estamos trabajando en nuevos programas para Florat Studio. Vuelve pronto.</p>
+    </div>
+  `;
 }
 
 // Crear botones de filtro dinámicamente
@@ -105,20 +124,25 @@ function renderProyectos(filtro) {
         `).join("")
       : `<a href="#" class="btn-descarga" disabled>Sin enlace</a>`;
 
+    const detalleHref = `programa.html?id=${encodeURIComponent(proyecto.id)}`;
+
     card.innerHTML = `
-      <div class="proyecto-imagen">
-        ${imagenHtml}
-        ${placeholderHtml}
-      </div>
-      <div class="proyecto-info">
-        <span class="proyecto-categoria">${proyecto.categoria.toUpperCase()}</span>
-        <h3 class="proyecto-titulo">${proyecto.titulo}</h3>
-        <p class="proyecto-descripcion">${proyecto.descripcion}</p>
-        <div class="proyecto-meta">
-          <span><strong>Autor:</strong> ${proyecto.autor}</span>
-          <span><strong>Tamaño:</strong> ${proyecto.tamaño}</span>
+      <a class="proyecto-enlace" href="${detalleHref}" aria-label="Ver README y descargas de ${proyecto.titulo}">
+        <div class="proyecto-imagen">
+          ${imagenHtml}
+          ${placeholderHtml}
         </div>
-      </div>
+        <div class="proyecto-info">
+          <span class="proyecto-categoria">${proyecto.categoria.toUpperCase()}</span>
+          <h3 class="proyecto-titulo">${proyecto.titulo}</h3>
+          <p class="proyecto-descripcion">${proyecto.descripcion}</p>
+          <div class="proyecto-meta">
+            <span><strong>Autor:</strong> ${proyecto.autor}</span>
+            <span><strong>Tamaño:</strong> ${proyecto.tamaño}</span>
+          </div>
+          <span class="proyecto-ver">Ver README y capturas →</span>
+        </div>
+      </a>
       <div class="proyecto-footer">
         ${enlacesHtml}
       </div>

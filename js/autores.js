@@ -68,7 +68,6 @@ function renderNavbarFallback() {
     });
   }
 }
-}
 
 // ---- Navbar ----
 function renderNavbar() {
