@@ -55,6 +55,20 @@
           { "tipo": "github", "repo": "bryangarcia1204/sqlquest", "asset": "SQLQuest-windows-x64.zip", "etiqueta": "Windows", "nota": "ZIP · 125 MB" },
           { "tipo": "github", "repo": "bryangarcia1204/sqlquest", "asset": "SQLQuest-linux-x64.tar.gz", "etiqueta": "Linux", "nota": "TAR.GZ · 135 MB" }
         ]
+      },
+      {
+        "id": 2,
+        "tipo": "juego",
+        "titulo": "Tablero D&D",
+        "descripcion": "Tablero 3D para Game Masters de D&D 5e con figuras animadas, aventuras listas para jugar y glosario de reglas.",
+        "categoria": "pc",
+        "autor": "Fabian Roberto",
+        "tamaño": "38 MB (Windows) · 35 MB (Linux)",
+        "imagen": "assets/images/tablero-dnd.jpg",
+        "enlaces": [
+          { "tipo": "github", "repo": "fabianrobertomontesrodriguez6-netizen/D-D--Tablero-DM", "asset": "TableroDnD-windows-x64.zip", "etiqueta": "Windows", "nota": "ZIP · 38 MB" },
+          { "tipo": "github", "repo": "fabianrobertomontesrodriguez6-netizen/D-D--Tablero-DM", "asset": "TableroDnD-linux-x64.tar.gz", "etiqueta": "Linux", "nota": "TAR.GZ · 35 MB" }
+        ]
       }
     ]
   },
