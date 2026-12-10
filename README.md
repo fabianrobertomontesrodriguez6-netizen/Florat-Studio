@@ -220,6 +220,21 @@ Abre `data/autores.json`. Puedes cambiar nombres, roles, avatares (letra o URL d
 
 ---
 
+## 👍 Likes y descargas
+
+Cada juego y programa muestra, en su tarjeta y en su página de detalle, **cuántas veces se ha descargado** y botones de **me gusta / no me gusta**. Todo está en `js/metricas.js`.
+
+- **Descargas:** se suman solas desde GitHub (todas las releases del `repo` indicado en el JSON, sin contar `SHA256SUMS.txt`). No hay que configurar nada.
+- **Votos:** se guardan en [Supabase](https://supabase.com) (gratis). Cada navegador tiene 1 voto por proyecto; si se pulsa otra vez el mismo botón, el voto se quita.
+
+Para activar los votos (solo una vez):
+1. En Supabase → **SQL Editor**, pega y ejecuta `supabase/votos.sql`.
+2. En Supabase → **Project Settings → API**, copia la *Project URL* y la clave pública (*anon* o *publishable*) en `FLORAT_SUPABASE_URL` y `FLORAT_SUPABASE_KEY`, al principio de `js/metricas.js`.
+
+Si esas dos constantes están vacías, los botones de voto no aparecen (las descargas sí). Los votos se identifican por `juego-<id>` o `programa-<id>`, así que **no cambies el `id`** de un proyecto o perderá sus votos.
+
+---
+
 ## 🗑️ Cómo quitar un producto o autor
 
 Abre el JSON correspondiente (`data/juegos.json`, `data/programas.json` o `data/autores.json`), borra el objeto, guarda y haz push:

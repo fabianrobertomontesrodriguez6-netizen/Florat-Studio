@@ -203,6 +203,7 @@ function renderFeatured() {
             <span class="proyecto-ver">Ver README y capturas →</span>
           </div>
         </a>
+        ${window.floratHtmlMetricas ? window.floratHtmlMetricas(tipoDetalle, p) : ""}
         <div class="proyecto-footer">${enlacesHtml}</div>
       `;
       featuredGrid.appendChild(card);
@@ -211,6 +212,11 @@ function renderFeatured() {
     // Actualizar los botones al último release disponible en GitHub
     if (typeof window.actualizarEnlacesRelease === "function") {
       window.actualizarEnlacesRelease(featuredGrid);
+    }
+
+    // Descargas totales y me gusta / no me gusta
+    if (typeof window.floratActivarMetricas === "function") {
+      window.floratActivarMetricas(featuredGrid);
     }
 
     // Activar animaciones de entrada

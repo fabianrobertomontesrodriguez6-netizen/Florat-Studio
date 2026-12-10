@@ -143,6 +143,7 @@ function renderProyectos(filtro) {
           <span class="proyecto-ver">Ver README y capturas →</span>
         </div>
       </a>
+      ${window.floratHtmlMetricas ? window.floratHtmlMetricas("programa", proyecto) : ""}
       <div class="proyecto-footer">
         ${enlacesHtml}
       </div>
@@ -150,6 +151,11 @@ function renderProyectos(filtro) {
 
     proyectosGrid.appendChild(card);
   });
+
+  // Descargas totales y me gusta / no me gusta
+  if (typeof window.floratActivarMetricas === "function") {
+    window.floratActivarMetricas(proyectosGrid);
+  }
 
   // Activar animaciones de entrada
   if (typeof window.initScrollReveal === "function") {

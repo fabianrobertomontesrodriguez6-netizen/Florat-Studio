@@ -1533,3 +1533,96 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Métricas: descargas + me gusta / no me gusta ===== */
+.proyecto-metricas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg) 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.proyecto-metricas.detalle-metricas {
+  justify-content: flex-start;
+  gap: var(--space-md);
+  padding: 0;
+  margin-top: var(--space-md);
+  font-size: 14px;
+}
+
+.metricas-descargas .metricas-num {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.proyecto-metricas [hidden] {
+  display: none !important;
+}
+
+.metricas-votos {
+  display: inline-flex;
+  gap: var(--space-xxs);
+}
+
+.metricas-voto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-full);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.metricas-voto:hover {
+  border-color: var(--link);
+}
+
+.metricas-voto:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.metricas-voto[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.metricas-voto[data-voto="-1"][aria-pressed="true"] {
+  background: var(--ash);
+  border-color: var(--ash);
+}
+
+.metricas-voto:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.metricas-aviso {
+  flex-basis: 100%;
+  color: var(--commerce);
+  font-size: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -265,6 +265,15 @@ function renderCabecera(item) {
   if (detalleEls.autor) detalleEls.autor.textContent = item.autor || "Florat Studio";
   if (detalleEls.tamano) detalleEls.tamano.textContent = item["tamaño"] || "—";
 
+  // Descargas totales y me gusta / no me gusta
+  const meta = document.querySelector(".detalle-meta");
+  if (meta && typeof window.floratHtmlMetricas === "function") {
+    document.getElementById("detalle-metricas")?.remove();
+    meta.insertAdjacentHTML("afterend", window.floratHtmlMetricas(DETALLE_CONFIG.singular, item, "detalle-metricas"));
+    meta.nextElementSibling.id = "detalle-metricas";
+    window.floratActivarMetricas(meta.parentElement);
+  }
+
   if (item.imagen && detalleEls.imagen && detalleEls.imagenWrap) {
     detalleEls.imagen.src = item.imagen;
     detalleEls.imagen.alt = item.titulo || "";

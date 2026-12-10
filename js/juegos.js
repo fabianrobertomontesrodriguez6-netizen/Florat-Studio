@@ -122,6 +122,7 @@ function renderProyectos(filtro) {
           <span class="proyecto-ver">Ver README y capturas →</span>
         </div>
       </a>
+      ${window.floratHtmlMetricas ? window.floratHtmlMetricas("juego", proyecto) : ""}
       <div class="proyecto-footer">
         ${enlacesHtml}
       </div>
@@ -133,6 +134,11 @@ function renderProyectos(filtro) {
   // Actualizar los botones al último release disponible en GitHub
   if (typeof window.actualizarEnlacesRelease === "function") {
     window.actualizarEnlacesRelease(proyectosGrid);
+  }
+
+  // Descargas totales y me gusta / no me gusta
+  if (typeof window.floratActivarMetricas === "function") {
+    window.floratActivarMetricas(proyectosGrid);
   }
 
   // Activar animaciones de entrada
