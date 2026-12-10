@@ -11,7 +11,7 @@
       { "label": "PROGRAMAS", "href": "programas.html" },
       { "label": "AUTORES", "href": "autores.html" }
     ],
-    "donateUrl": "https://qvapay.com/TU-USUARIO-QVAPAY"
+    "donateUrl": "https://www.qvapay.com/payme/rockosempi?link=Donaci%C3%B3n"
   },
   "hero": {
     "eyebrow": "Florat Studio",
@@ -21,11 +21,6 @@
       { "label": "Ver Juegos", "href": "juegos.html", "type": "primary" },
       { "label": "Ver Programas", "href": "programas.html", "type": "outline" }
     ]
-  },
-  "announcement": {
-    "enabled": true,
-    "text": "¡Feliz San Valentín! 💕 Descarga nuestros proyectos con un 20 % de descuento esta semana.",
-    "type": "info"
   },
   "about": {
     "eyebrow": "Sobre nosotros",

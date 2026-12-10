@@ -87,19 +87,17 @@ git push -u origin main
 
 ## 💳 Botón de donación (QvaPay)
 
-En el navbar de todas las páginas hay un botón **Donar**.
+En el navbar de todas las páginas hay un botón **Donar** que abre el enlace de pago de QvaPay de Florat Studio:
 
-Antes de subir, edita `data/home.json` y cambia:
+`https://www.qvapay.com/payme/rockosempi?link=Donaci%C3%B3n`
 
-```json
-"donateUrl": "https://qvapay.com/TU-USUARIO-QVAPAY"
-```
-
-por tu usuario real, por ejemplo:
+Para cambiarlo, edita `data/home.json`:
 
 ```json
-"donateUrl": "https://qvapay.com/fabianflorat"
+"donateUrl": "https://www.qvapay.com/payme/rockosempi?link=Donaci%C3%B3n"
 ```
+
+El enlace también está escrito directamente en el HTML de las páginas y en los respaldos de `js/home.js` y `js/autores.js`; si algún día cambia la cuenta de QvaPay, actualízalo también en esos archivos.
 
 ---
 

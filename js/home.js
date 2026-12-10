@@ -55,7 +55,7 @@ async function cargarHome() {
 // ---- Navbar fallback (si falla el JSON) ----
 function renderNavbarFallback() {
   if (navLogo) navLogo.innerHTML = "Florat<span>Studio</span>";
-  if (navDonate) navDonate.href = "https://qvapay.com/TU-USUARIO-QVAPAY";
+  if (navDonate) navDonate.href = "https://www.qvapay.com/payme/rockosempi?link=Donaci%C3%B3n";
   if (navLinks) {
     navLinks.innerHTML = "";
     const links = [

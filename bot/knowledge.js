@@ -148,7 +148,7 @@ window.BOT_KNOWLEDGE = {
       id: "donar",
       patterns: ["donar", "donacion", "apoyar", "apoyar el proyecto", "qvapay", "ayudar", "contribuir", "aportar idea", "ideas", "sugerencia"],
       answer:
-        "¡Gracias por querer apoyar a Florat Studio! 🙌\nPuedes hacer una **donación a través de QvaPay** para ayudar a seguir creando juegos y programas gratuitos.\n\nTambién puedes **aportar ideas** para nuevos juegos o programas directamente por este chat.\n\n¿Tienes alguna idea en mente?",
+        "¡Gracias por querer apoyar a Florat Studio! 🙌\nPuedes hacer una **donación a través de QvaPay**: [Donar a Florat Studio](https://www.qvapay.com/payme/rockosempi?link=Donaci%C3%B3n)\n\nTambién puedes **aportar ideas** para nuevos juegos o programas directamente por este chat.\n\n¿Tienes alguna idea en mente?",
       quick: ["Juegos", "Programas", "Contactar"],
     },
     {
