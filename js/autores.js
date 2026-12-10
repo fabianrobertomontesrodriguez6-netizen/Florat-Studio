@@ -124,8 +124,17 @@ function renderAutores() {
         <a href="${s.url}" class="social-link" target="_blank" rel="noopener noreferrer">${s.label}</a>
       `).join("");
 
+      const avatar = String(autor.avatar || "").trim();
+      const avatarEsImagen =
+        /^(https?:\/\/|\.{0,2}\/|assets\/)/i.test(avatar) ||
+        /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(avatar);
+      const inicial = (autor.nombre || "?").trim().charAt(0).toUpperCase();
+      const avatarHtml = avatarEsImagen
+        ? `<img src="${avatar}" alt="${autor.nombre}" loading="lazy" onerror="this.parentElement.textContent='${inicial}';">`
+        : avatar;
+
       card.innerHTML = `
-        <div class="autor-avatar">${autor.avatar}</div>
+        <div class="autor-avatar">${avatarHtml}</div>
         <h3 class="autor-nombre">${autor.nombre}</h3>
         <p class="autor-rol">${autor.rol}</p>
         <div class="autor-social">${socialHtml}</div>

@@ -8,17 +8,17 @@
     {
       "nombre": "Fabian Roberto",
       "rol": "Creador de Florat Studio · Desarrollo y videojuegos",
-      "avatar": "F",
+      "avatar": "assets/images/autor-fabian.jpg",
       "social": [
-        { "label": "GitHub", "url": "#" }
+        { "label": "GitHub", "url": "https://github.com/fabianrobertomontesrodriguez6-netizen" }
       ]
     },
     {
       "nombre": "Brayan Manuel",
       "rol": "Cocreador de Florat Studio · Diseño, código e ideas",
-      "avatar": "B",
+      "avatar": "assets/images/autor-brayan.png",
       "social": [
-        { "label": "GitHub", "url": "#" }
+        { "label": "GitHub", "url": "https://github.com/bryangarcia1204" }
       ]
     }
   ]

@@ -29,7 +29,7 @@ window.BOT_KNOWLEDGE = {
     email: "fabianrobertomontesrodriguez6@gmail.com",
     whatsapp: "5352483821", // código de país + número, sin "+"
     linkedin: "https://www.linkedin.com/in/fabian-roberto-montes-rodriguez-a89241452",
-    github: "https://github.com/FloratStudio",
+    github: "https://github.com/fabianrobertomontesrodriguez6-netizen",
     available: true,
   },
 

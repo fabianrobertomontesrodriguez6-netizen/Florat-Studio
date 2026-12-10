@@ -210,7 +210,7 @@ Abre `data/autores.json`. Puedes cambiar nombres, roles, avatares (letra o URL d
       "rol": "Creador de Florat Studio · Desarrollo y videojuegos",
       "avatar": "F",
       "social": [
-        { "label": "GitHub", "url": "https://github.com/FloratStudio" },
+        { "label": "GitHub", "url": "https://github.com/fabianrobertomontesrodriguez6-netizen" },
         { "label": "Itch.io", "url": "https://floratstudio.itch.io" }
       ]
     }
