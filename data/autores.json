@@ -1,8 +1,8 @@
 {
   "section": {
-    "eyebrow": "Estudio",
+    "eyebrow": "El equipo",
     "title": "Detrás de Florat Studio",
-    "subhead": "Conócenos un poco más."
+    "subhead": "Las personas que diseñan y programan los juegos y programas gratuitos de Florat Studio."
   },
   "autores": [
     {
@@ -10,7 +10,10 @@
       "rol": "Creador de Florat Studio · Desarrollo y videojuegos",
       "avatar": "assets/images/autor-fabian.jpg",
       "social": [
-        { "label": "GitHub", "url": "https://github.com/fabianrobertomontesrodriguez6-netizen" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fabianrobertomontesrodriguez6-netizen"
+        }
       ]
     },
     {
@@ -18,7 +21,10 @@
       "rol": "Cocreador de Florat Studio · Diseño, código e ideas",
       "avatar": "assets/images/autor-brayan.png",
       "social": [
-        { "label": "GitHub", "url": "https://github.com/bryangarcia1204" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bryangarcia1204"
+        }
       ]
     }
   ]

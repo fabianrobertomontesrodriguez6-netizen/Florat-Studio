@@ -1371,3 +1371,165 @@ h1, h2, h3, h4 {
     max-width: 260px;
   }
 }
+
+/* ============================================================
+   Ajustes responsive y de acabado (10 dic 2026)
+   ============================================================ */
+
+/* Accesibilidad: foco visible al navegar con teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: var(--rounded-sm);
+}
+
+/* El copyright siempre en su propia línea, debajo del resto del pie */
+.footer-copy {
+  flex-basis: 100%;
+}
+
+/* Autores: tarjetas centradas y con un ancho cómodo en PC */
+.autores--pagina {
+  padding: 0 0 var(--space-section);
+}
+
+.autores-grid {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.autor-card {
+  border: 1px solid var(--hairline);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.autor-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.autor-avatar {
+  width: 96px;
+  height: 96px;
+  box-shadow: 0 0 0 3px var(--surface-card), 0 0 0 5px var(--primary);
+}
+
+.autor-nombre {
+  font-weight: 500;
+}
+
+.social-link:hover {
+  color: var(--ink);
+  background: rgba(128, 0, 128, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .autor-card:hover {
+    transform: none;
+  }
+}
+
+/* Móvil y tablet: el menú ya no se sale de su barra ni tapa el contenido */
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 10px 0 6px;
+  }
+
+  .nav-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .logo-img {
+    height: 24px;
+    width: 24px;
+  }
+
+  .btn-donate {
+    width: auto;
+    height: 38px;
+    margin-top: 0;
+    padding: 8px 22px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 22px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    padding: 4px 0;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    letter-spacing: 0.4px;
+  }
+
+  .page-header {
+    padding: 48px 0 32px;
+  }
+
+  .page-header .lead {
+    font-size: 16px;
+  }
+
+  .autores--pagina {
+    padding-bottom: var(--space-xxl);
+  }
+
+  /* Pie de página sin huecos vacíos */
+  .footer {
+    padding-top: var(--space-xl);
+  }
+
+  .footer-content {
+    gap: var(--space-lg);
+  }
+
+  .footer-brand {
+    flex: 0 0 auto;
+  }
+
+  .footer-links ul {
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  .footer-copy {
+    margin-top: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .page-header h1 {
+    font-size: 30px;
+  }
+
+  .autores-grid {
+    grid-template-columns: 1fr;
+  }
+}

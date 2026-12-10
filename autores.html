@@ -3,80 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Florat Studio | Autores</title>
-  <meta name="description" content="Conoce a Fabian Roberto y Brayan Manuel, creadores de Florat Studio." />
+  <!-- Seguridad: solo se ejecutan scripts de este sitio; nada de plugins, ni cambio de <base>, ni formularios a otros dominios.
+       (GitHub Pages no deja poner cabeceras HTTP, por eso va como <meta>.) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Autores | Florat Studio</title>
+  <meta name="description" content="Conoce a Fabian Roberto y Brayan Manuel, los creadores de Florat Studio: juegos y programas gratuitos.">
+  <meta property="og:title" content="Autores | Florat Studio">
+  <meta property="og:description" content="Conoce a Fabian Roberto y Brayan Manuel, los creadores de Florat Studio.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="bot/chatbot.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="bot/chatbot.css">
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-florat.svg">
 </head>
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Navegación principal">
     <div class="container nav-container">
-      <a href="index.html" class="logo" id="nav-logo">Florat<img src="assets/images/logo-florat.svg" alt="Florat Studio" class="logo-img">Studio</a>
+      <a href="index.html" class="logo" id="nav-logo">Florat<img src="assets/images/logo-florat.svg" alt="" class="logo-img" width="30" height="30"><span>Studio</span></a>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link">HOME</a></li>
         <li><a href="juegos.html" class="nav-link">JUEGOS</a></li>
         <li><a href="programas.html" class="nav-link">PROGRAMAS</a></li>
-        <li><a href="autores.html" class="nav-link active">AUTORES</a></li>
+        <li><a href="autores.html" class="nav-link active" aria-current="page">AUTORES</a></li>
       </ul>
-
-      <a href="https://www.qvapay.com/payme/rockosempi?link=Donaci%C3%B3n" class="btn-donate" id="nav-donate" target="_blank" rel="noopener noreferrer" aria-label="Donar a Florat Studio">Donar</a>
+      <a href="https://www.qvapay.com/payme/rockosempi?link=Donaci%C3%B3n" class="btn-donate" id="nav-donate" target="_blank" rel="noopener noreferrer" aria-label="Apoyar a Florat Studio con una donación (QvaPay)">Donar</a>
     </div>
   </nav>
 
-  <!-- Cabecera de página (rellenado desde data/autores.json) -->
-  <header class="page-header">
-    <div class="container">
-      <span class="eyebrow" id="autores-eyebrow">Estudio</span>
-      <h1 id="autores-title">Autores</h1>
-      <p class="lead" id="autores-lead">Conoce al equipo detrás de Florat Studio.</p>
-    </div>
-  </header>
+  <main>
+    <!-- Cabecera (los textos pueden venir de data/autores.json) -->
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow" id="autores-eyebrow">El equipo</span>
+        <h1 id="autores-title">Detrás de Florat Studio</h1>
+        <p class="lead" id="autores-lead">Las personas que diseñan y programan los juegos y programas gratuitos de Florat Studio.</p>
+      </div>
+    </header>
 
-  <!-- Tarjetas de presentación (rellenado desde data/autores.json) -->
-  <section class="autores">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow" id="autores-section-eyebrow">Estudio</span>
-        <h2 id="autores-section-title">Detrás de Florat Studio</h2>
-        <p class="subhead" id="autores-section-subhead">Conócenos un poco más.</p>
-      </div>
-      <div class="autores-grid" id="autores-grid">
-        <div class="autor-card">
-          <div class="autor-avatar">F</div>
-          <h3 class="autor-nombre">Fabian Roberto</h3>
-          <p class="autor-rol">Creador de Florat Studio · Desarrollo y videojuegos</p>
-          <div class="autor-social">
-            <a href="#" class="social-link">GitHub</a>
-            <a href="#" class="social-link">Itch.io</a>
-          </div>
-        </div>
-        <div class="autor-card">
-          <div class="autor-avatar">B</div>
-          <h3 class="autor-nombre">Brayan Manuel</h3>
-          <p class="autor-rol">Compañero de proyectos · Diseño, código e ideas</p>
-          <div class="autor-social">
-            <a href="#" class="social-link">GitHub</a>
-            <a href="#" class="social-link">Itch.io</a>
-          </div>
+    <!-- Tarjetas: este contenido ya es el real; autores.js solo lo actualiza desde data/autores.json -->
+    <section class="autores autores--pagina" aria-labelledby="autores-title">
+      <div class="container">
+        <div class="autores-grid" id="autores-grid">
+          <article class="autor-card">
+            <div class="autor-avatar"><img src="assets/images/autor-fabian.jpg" alt="Foto de Fabian Roberto" width="96" height="96" loading="lazy" data-inicial="F"></div>
+            <h2 class="autor-nombre">Fabian Roberto</h2>
+            <p class="autor-rol">Creador de Florat Studio · Desarrollo y videojuegos</p>
+            <div class="autor-social">
+              <a href="https://github.com/fabianrobertomontesrodriguez6-netizen" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+          <article class="autor-card">
+            <div class="autor-avatar"><img src="assets/images/autor-brayan.png" alt="Foto de Brayan Manuel" width="96" height="96" loading="lazy" data-inicial="B"></div>
+            <h2 class="autor-nombre">Brayan Manuel</h2>
+            <p class="autor-rol">Cocreador de Florat Studio · Diseño, código e ideas</p>
+            <div class="autor-social">
+              <a href="https://github.com/bryangarcia1204" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-brand">
-        <a href="#" class="logo" id="footer-logo">Florat<span>Studio</span></a>
+        <a href="index.html" class="logo" id="footer-logo">Florat<span>Studio</span></a>
         <p class="footer-text" id="footer-brand-text">Proyectos descargables gratuitos.</p>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
         <h4 class="footer-title" id="footer-links-title">Enlaces</h4>
         <ul id="footer-links-list">
           <li><a href="index.html">Home</a></li>
@@ -84,9 +86,9 @@
           <li><a href="programas.html">Programas</a></li>
           <li><a href="autores.html">Autores</a></li>
         </ul>
-      </div>
+      </nav>
       <div class="footer-copy">
-        <p id="footer-copy">&copy; <span id="year"></span> Florat Studio.</p>
+        <p id="footer-copy">&copy; <span id="year">2026</span> Florat Studio · Fabian Roberto y Brayan Manuel</p>
       </div>
     </div>
   </footer>
@@ -95,20 +97,6 @@
   <script src="js/autores.js"></script>
   <script src="bot/knowledge.js"></script>
   <script src="bot/chatbot.js"></script>
-  <script>
-    window.BOT_OPTIONS = {
-      accent: "#800080",
-      onAccent: "#ffffff",
-      accentDark: "#800080",
-      onAccentDark: "#ffffff",
-      neon: "#b366b3",
-      position: "right",
-      openOnLoad: false,
-      teaser: "¿Tienes una idea para Florat Studio? ¡Escríbenos! 🎮",
-      teaserDelay: 8000,
-      storageKey: "florat-bot-history",
-      llm: { enabled: false },
-    };
-  </script>
+  <script src="bot/config.js"></script>
 </body>
 </html>

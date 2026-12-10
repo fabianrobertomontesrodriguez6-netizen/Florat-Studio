@@ -125,6 +125,74 @@ function esUrlAbsoluta(valor) {
   return /^(https?:)?\/\//i.test(valor) || /^(#|data:|mailto:|tel:)/i.test(valor);
 }
 
+// ===== Seguridad: limpiar el HTML del README antes de mostrarlo =====
+// El README viene de GitHub (repos que pueden cambiar terceros o una cuenta robada). Sin limpiar, un
+// <img onerror=...>, un <iframe> o un enlace javascript: ejecutaría código en Florat Studio.
+// Lista blanca: solo estas etiquetas y atributos; el resto se elimina.
+const README_ETIQUETAS = new Set([
+  "a", "abbr", "b", "blockquote", "br", "code", "dd", "del", "details", "div", "dl", "dt", "em", "h1", "h2", "h3",
+  "h4", "h5", "h6", "hr", "i", "img", "input", "kbd", "li", "ol", "p", "picture", "pre", "s", "samp", "source", "span",
+  "strong", "sub", "summary", "sup", "table", "tbody", "td", "tfoot", "th", "thead", "tr", "u", "ul"
+]);
+const README_ELIMINAR_CON_CONTENIDO = new Set([
+  "script", "style", "iframe", "frame", "frameset", "object", "embed", "applet", "form", "textarea", "select",
+  "button", "link", "meta", "base", "svg", "math", "template", "noscript", "video", "audio", "canvas", "dialog"
+]);
+const README_ATRIBUTOS = new Set([
+  "href", "src", "srcset", "alt", "title", "width", "height", "align", "colspan", "rowspan", "start", "type",
+  "checked", "disabled", "open", "id", "media", "lang", "dir"
+]);
+
+function urlReadmePermitida(valor, esImagen) {
+  const v = String(valor || "").trim().replace(/[\u0000-\u001F\u007F\s]+/g, "");
+  if (!v) return false;
+  if (/^(#|\/|\.{1,2}\/)/.test(v)) return true;                    // ancla o ruta relativa
+  const esquema = /^([a-z][a-z0-9+.-]*):/i.exec(v);
+  if (!esquema) return true;                                          // relativa sin barra (img/logo.png)
+  const e = esquema[1].toLowerCase();
+  if (e === "https" || e === "http") return true;
+  if (!esImagen && e === "mailto") return true;
+  return esImagen && /^data:image\/(png|jpe?g|gif|webp|avif);/i.test(v);   // nunca data:image/svg+xml
+}
+
+function sanitizarHtmlReadme(html) {
+  const plantilla = document.createElement("template");   // contenido inerte: no carga ni ejecuta nada
+  plantilla.innerHTML = html;
+
+  const limpiar = (nodo) => {
+    [...nodo.childNodes].forEach((hijo) => {
+      if (hijo.nodeType === Node.COMMENT_NODE) { hijo.remove(); return; }
+      if (hijo.nodeType !== Node.ELEMENT_NODE) return;
+
+      const etiqueta = hijo.localName;
+      if (README_ELIMINAR_CON_CONTENIDO.has(etiqueta)) { hijo.remove(); return; }
+      if (!README_ETIQUETAS.has(etiqueta)) {
+        limpiar(hijo);
+        hijo.replaceWith(...hijo.childNodes);             // se queda el texto, sin la etiqueta
+        return;
+      }
+      if (etiqueta === "input" && (hijo.getAttribute("type") || "").toLowerCase() !== "checkbox") { hijo.remove(); return; }
+
+      [...hijo.attributes].forEach(({ name, value }) => {
+        const n = name.toLowerCase();
+        const esImagen = etiqueta === "img" || etiqueta === "source";
+        if (!README_ATRIBUTOS.has(n)) { hijo.removeAttribute(name); return; }
+        if ((n === "href" || n === "src") && !urlReadmePermitida(value, esImagen)) { hijo.removeAttribute(name); return; }
+        if (n === "srcset" && value.split(",").some((parte) => !urlReadmePermitida(parte.trim().split(/\s+/)[0], true))) {
+          hijo.removeAttribute(name);
+          return;
+        }
+        if (n === "id") hijo.setAttribute("id", "readme-" + value.replace(/[^\w-]/g, ""));   // sin pisar ids de la página
+      });
+      if (etiqueta === "input") hijo.setAttribute("disabled", "");
+      limpiar(hijo);
+    });
+  };
+
+  limpiar(plantilla.content);
+  return plantilla.content;
+}
+
 function arreglarEnlacesReadme(contenedor, readmeUrl) {
   const bases = basesReadme(readmeUrl);
 
@@ -149,6 +217,11 @@ function arreglarEnlacesReadme(contenedor, readmeUrl) {
       } catch {
         return;
       }
+    }
+
+    if (!/^(https?:|mailto:|#)/i.test(enlace.getAttribute("href"))) {
+      enlace.removeAttribute("href");
+      return;
     }
 
     if (/^https?:\/\//i.test(enlace.getAttribute("href"))) {
@@ -292,7 +365,7 @@ async function renderReadme(item) {
 
   try {
     if (window.marked && typeof window.marked.parse === "function") {
-      contenedor.innerHTML = window.marked.parse(readme.markdown, { gfm: true });
+      contenedor.replaceChildren(sanitizarHtmlReadme(window.marked.parse(readme.markdown, { gfm: true })));
       arreglarEnlacesReadme(contenedor, readme.url);
     } else {
       contenedor.innerHTML = `<pre class="readme-raw"></pre>`;
